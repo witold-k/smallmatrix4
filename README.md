@@ -145,3 +145,16 @@ sign-filter proof and a worked 16-dimensional example, see
 As with the specialized PF methods, the two real core values are not in
 general the classical singular values of the associated real operator.
 Run `cargo test --test cayley_dickson_pf_svd22_test` for regression tests.
+
+## Full octonion operator SVD and the 16-dimensional case
+
+`OctonionMatrix22::operator_svd()` returns the full real 16×16 SVD of
+the left action on two octonions. It constructs both singular frames
+using two analytical complex 2×2 SVDs. See the [derivation, Rust example
+and numerical checks](docs/octonion-operator-svd.md).
+
+For sedenions the real operator has size 32×32. An [exact integer
+example](docs/sedenion-operator-spectrum.md) has 32 distinct singular
+values and Galois group S32 for its Gram polynomial. The notes include
+a reproducible certificate and a reduction for embedded octonion entries.
+The separate phase-factored decompositions remain available.
