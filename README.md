@@ -126,3 +126,22 @@ and matrix types do not implement the associative Ring traits.
 See [the derivation, exact reconstruction parentheses and limitations](docs/sedenion-pf-svd22.md).
 Run `cargo test --test sedenion_pf_svd22_test` for arithmetic, phase,
 reconstruction, isometry and extreme-scale regression tests.
+
+## General Cayley-Dickson phase-factored decomposition (experimental)
+
+`CayleyDickson<N>` and `CayleyDicksonMatrix22<N>::pf_svd()` generalize
+the coefficient-space isometric PF-SVD to every power-of-two dimension
+(`N = 1, 2, 4, 8, 16, 32, 64, ...`). A constructive sign-filter
+identity isolates local quaternion rotations, each expressible as a
+finite sequence of isometric Cayley-Dickson scalar multiplications.
+Compact phase construction, storage and reconstruction cost O(N);
+explicit scalar phase expansion is optional. No iterative solver or
+division by a general scalar is required.
+
+See [the general derivation, API and limitations](docs/cayley-dickson-pf-svd22.md).
+For a detailed, beginner-friendly German walkthrough, including the complete
+sign-filter proof and a worked 16-dimensional example, see
+[the step-by-step tutorial (Deutsch)](docs/cayley-dickson-pf-svd22-tutorial-de.md).
+As with the specialized PF methods, the two real core values are not in
+general the classical singular values of the associated real operator.
+Run `cargo test --test cayley_dickson_pf_svd22_test` for regression tests.
