@@ -1,5 +1,8 @@
 # Full operator SVD for a 2×2 octonion matrix
 
+See the [German step-by-step derivation](operator-svd-tutorial-de.md)
+for worked examples and the exact criterion for two sedenion diagonal blocks.
+
 For two input octonions x,y we want the action
 
     (x,y) -> (a x + b y, c x + d y).

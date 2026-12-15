@@ -1,5 +1,8 @@
 # What changes for a 2×2 matrix of sedenions?
 
+See the [German step-by-step derivation](operator-svd-tutorial-de.md)
+for worked examples and the exact criterion for two sedenion diagonal blocks.
+
 Left multiplication on a pair of sedenions is a real 32×32 operator M.
 Its Gram matrix G = M^T M determines the squared singular values.
 The [octonion solver](octonion-operator-svd.md) relies on norm composition

@@ -148,6 +148,10 @@ Run `cargo test --test cayley_dickson_pf_svd22_test` for regression tests.
 
 ## Full octonion operator SVD and the 16-dimensional case
 
+[Deutsch: Schritt für Schritt zur Operator-SVD](docs/operator-svd-tutorial-de.md) erklärt
+beide Herleitungen und zeigt, wann zwei beliebige Sedenionen auf der
+Diagonale ausreichen.
+
 `OctonionMatrix22::operator_svd()` returns the full real 16×16 SVD of
 the left action on two octonions. It constructs both singular frames
 using two analytical complex 2×2 SVDs. See the [derivation, Rust example
