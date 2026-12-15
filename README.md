@@ -12,6 +12,8 @@ rather than production readiness or maximum performance.
 | Real (f32/f64) | Yes | Yes | Specialized and generic |
 | Complex (f32/f64) | Yes | Yes | Specialized and generic |
 | Hamilton quaternions | Generic | Generic | Generic |
+| Octonions (f64) | Experimental | — | PF-SVD and operator values |
+| Sedenions (f64) | Experimental | — | Six-/seven-factor PF-SVD |
 | GF(2) | Packed | Packed | Not claimed |
 | Z/8Z | Packed | Packed | Discrete experiment only |
 
@@ -111,3 +113,16 @@ The distinct real-operator spectrum is available via
 [the operator spectrum notes](docs/octonion-operator-spectrum.md).
 Its Rust-only regression tests run with
 `cargo test --test octonion_operator_test` (or ordinary `cargo test`).
+
+## Sedenionic phase-factored decomposition (experimental)
+
+The separate f64 `SedenionMatrix22` API implements a universal six-factor
+decomposition via `pf_svd()` and a seven-factor decomposition with
+entry-space isometries via `pf_svd_isometric()`, including zero divisors.
+Both reduce to the existing analytical real 2×2 SVD; neither is the
+classical SVD of the associated real 32×32 operator. The new scalar
+and matrix types do not implement the associative Ring traits.
+
+See [the derivation, exact reconstruction parentheses and limitations](docs/sedenion-pf-svd22.md).
+Run `cargo test --test sedenion_pf_svd22_test` for arithmetic, phase,
+reconstruction, isometry and extreme-scale regression tests.

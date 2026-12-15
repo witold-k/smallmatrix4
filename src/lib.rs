@@ -79,3 +79,6 @@ pub mod octonion;
 pub mod pf_svd22;
 
 pub mod octonion_operator;
+
+pub mod sedenion;
+pub mod sedenion_pf_svd22;
