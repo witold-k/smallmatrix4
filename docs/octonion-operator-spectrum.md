@@ -82,7 +82,8 @@ is required.
 ## Implementation and independent experiment
 
 `OctonionMatrix22::operator_singular_values()` returns four descending
-values, each counted four times. It does not construct singular vectors.
+values, each counted four times. For both singular frames, use the separate
+[full operator SVD](octonion-operator-svd.md).
 The Rust implementation computes the four-volume by fixed two-pass
 Gram-Schmidt and uses the product of quadratic roots to avoid direct
 subtraction of the two eigenvalues. Cancellation in p*q-mu remains a
