@@ -757,17 +757,53 @@ Eine Permutation wird in Zyklen zerlegt. Ein Zweierzyklus vertauscht
 zwei Elemente. Ein Dreierzyklus schickt das erste zum zweiten, das
 zweite zum dritten und das dritte zurück zum ersten.
 
-### 9.2 Was das Prüfskript berechnet
+### 9.2 Was der Rust-Test berechnet
 
-Das [SymPy-Skript](../scripts/check_sedenion_spectrum.py) berechnet
-$f$ mit ganzen Zahlen. Dann reduziert es die Koeffizienten modulo
-drei Primzahlen und zerlegt das Polynom jeweils in irreduzible Faktoren.
-Irreduzibel heißt, dass es über dem betrachteten Zahlenkörper keine
-weitere Zerlegung in Faktoren kleineren positiven Grades gibt.
-Das Skript prüft zusätzlich die Produkte, die Grade und die
-Quadratfreiheit. Letztere bedeutet, dass es keine mehrfachen Faktoren
-gibt. Dafür wird geprüft, ob das Polynom und seine Ableitung einen
-gemeinsamen Faktor positiven Grades haben.
+Der [Rust-Test](../tests/sedenion_operator_spectrum_test.rs) baut
+$M$ mit der ganzzahligen Basisregel auf. Statt alle großen
+Koeffizienten von $f$ auszurechnen, berechnet der Test das
+charakteristische Polynom direkt modulo jeder der drei Primzahlen.
+Das ist exakt dieselbe Reduktion, denn die Determinante besteht
+nur aus Summen und Produkten.
+
+Zunächst wird $G$ durch Ähnlichkeitstransformationen über dem
+jeweiligen endlichen Körper in obere Hessenbergform gebracht:
+Unterhalb der ersten Nebendiagonale stehen dann Nullen. Jede
+Zeilenoperation wird durch die passende inverse Spaltenoperation
+ergänzt, damit das charakteristische Polynom erhalten bleibt.
+Aus den führenden Hauptblöcken dieser Form lässt sich das Polynom
+durch eine Rekursion berechnen, ohne durch den Polynomgrad
+teilen zu müssen. Das ist bei der Primzahl 23 wichtig.
+
+Der Test kontrolliert anschließend mit dem euklidischen Algorithmus,
+dass $f$ und seine Ableitung keinen gemeinsamen Faktor positiven
+Grades haben. Das reduzierte Polynom besitzt dann keine mehrfachen
+irreduziblen Faktoren. Die Faktorgrade erhält der Test direkt,
+ohne alle Faktoren einzeln ausschreiben zu müssen.
+
+Über dem Körper mit $p$ Elementen gilt: Das Polynom $X^{p^k}-X$
+enthält genau die normierten irreduziblen Polynome, deren Grade
+Teiler von $k$ sind, jeweils einmal. Deshalb zählt
+
+$$
+g_k=\deg\gcd(f,X^{p^k}-X)
+$$
+
+die Summe der Grade aller solchen Faktoren von $f$. Wenn $n_d$
+die Anzahl der Faktoren vom Grad $d$ bezeichnet, folgt
+
+$$
+n_k=\frac{g_k-\sum_{d\mid k,\ d<k}d\,n_d}{k}.
+$$
+
+Zum Beispiel zählt $g_1$ alle linearen Faktoren. $g_2$ zählt
+zusätzlich die quadratischen Faktoren. Nachdem man den Beitrag
+der linearen abgezogen hat, teilt man durch zwei. Mit $k=1,\ldots,32$
+bestimmt man alle Faktorgrade. Die Potenzen werden jeweils modulo
+$f$ berechnet und bleiben klein. Die
+[Implementierung](../tests/support/modular_polynomial.rs) verwendet
+nur Ganzzahloperationen und prüft am Ende, dass die Summe der
+Faktorgrade genau 32 beträgt.
 
 | Primzahl | Faktorgrade | Folgerung |
 |---:|---|---|
@@ -844,7 +880,7 @@ Die beiden Blöcke können mit der Oktonionen-SVD zerlegt werden.
 Beim zweiten Block wendet man $J$ auf beide Singulärvektorbasen an.
 Danach setzt man die Basen blockweise zusammen, macht die Umordnung
 rückgängig und sortiert die Tripel. Das sind zwei Oktonionenprobleme
-und damit vier komplexe 2×2-SVDs. Das Prüfskript kontrolliert die
+und damit vier komplexe 2×2-SVDs. Der Rust-Test kontrolliert die
 Blockgleichung an der Matrix aus Abschnitt 5.
 
 Bei einer allgemeinen Zahl $(a,b)$ koppeln die Terme $-\bar y b$
@@ -864,7 +900,7 @@ müssten deren vierfache Wiederholungen im Gesamtspektrum erhalten bleiben.
 | Wie bekomme ich auch beide Basen? | [operator_svd() und reconstruct()](../src/octonion_operator_svd.rs) |
 | Wie teste ich die beiden Vektorgleichungen? | [Oktonionen-Integrationstest](../tests/octonion_operator_svd_test.rs) |
 | Wie prüfe ich die 32 unabhängigen Richtungen? | [Sedenionen-Integrationstest](../tests/sedenion_operator_spectrum_test.rs) |
-| Wie reproduziere ich die Primzahlrechnung? | [Exaktes Prüfskript](../scripts/check_sedenion_spectrum.py) |
+| Wie reproduziere ich die Primzahlrechnung? | [Rust-Test exact_galois_certificate](../tests/sedenion_operator_spectrum_test.rs) |
 
 ### Das Oktonionenbeispiel in Rust
 
@@ -902,25 +938,28 @@ enthält die genauen Schwellenwerte.
 
 ### Die Prüfungen starten
 
-Im Projektverzeichnis mit installierter Rust-Werkzeugkette und für
-die letzte Zeile zusätzlich Python mit SymPy ausführen. Für das
-Python-Skript müssen die üblichen `assert`-Prüfungen aktiv bleiben.
+Im Projektverzeichnis mit installierter Rust-Werkzeugkette ausführen.
+Die Tests benötigen keine zusätzlichen Bibliotheken oder Skriptsprachen.
 
 ```bash
 cargo test --test octonion_operator_svd_test
 cargo test --test sedenion_operator_spectrum_test
-python3 scripts/check_sedenion_spectrum.py
+cargo test --test sedenion_operator_spectrum_test exact_galois_certificate -- --nocapture
 ```
 
-Die erwartete Ausgabe des Python-Skripts lautet
+Der letzte Befehl gibt die drei zertifizierten Gradlisten aus.
 
 ```text
-det(M) = 11267997696000 trace(G) = 496
 mod 107 irreducible degrees [32]
 mod 37 irreducible degrees [1, 31]
 mod 23 irreducible degrees [2, 13, 17]
-Embedded octonion block identity verified.
 ```
+
+Die übrigen Tests prüfen die ganzzahlige Darstellung gegen die
+Sedenionenarithmetik der Bibliothek, den Determinantenwert und
+die 32 unabhängigen Richtungen, die Blockgleichung im eingebetteten
+Oktonionenfall sowie die Spektralformel eines einzelnen
+Sedenions anhand exakter Gram-Identitäten.
 
 Der allgemeine numerische 32×32-SVD-Solver und eine rein algebraische
 Dreifaktorzerlegung mit fest vorgeschriebener Klammerung sind separate

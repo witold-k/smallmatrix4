@@ -160,5 +160,7 @@ and numerical checks](docs/octonion-operator-svd.md).
 For sedenions the real operator has size 32×32. An [exact integer
 example](docs/sedenion-operator-spectrum.md) has 32 distinct singular
 values and Galois group S32 for its Gram polynomial. The notes include
-a reproducible certificate and a reduction for embedded octonion entries.
+a reproducible Rust-only certificate (`cargo test --test
+sedenion_operator_spectrum_test`) and a reduction for embedded octonion
+entries. No additional dependencies are required.
 The separate phase-factored decompositions remain available.

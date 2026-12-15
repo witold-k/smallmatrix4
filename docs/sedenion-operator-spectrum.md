@@ -47,9 +47,22 @@ Orthogonal outer factors preserve these repetitions.
 
 ### Stronger result for formulas in radicals
 
-Let f(X) = det(X I - G). The optional [SymPy certificate](../scripts/check_sedenion_spectrum.py)
-constructs M from the basis multiplication law, computes f exactly,
-checks square-freeness and verifies the following modular factorizations.
+Let f(X) = det(X I - G). The [Rust integration test](../tests/sedenion_operator_spectrum_test.rs)
+constructs M by the integer basis multiplication rule and checks the
+following square-free modular factor degrees. It computes the
+characteristic polynomial directly over each prime field by similarity
+to upper Hessenberg form and a determinant recurrence. This avoids
+division by polynomial degrees, which is essential modulo 23.
+
+The [finite-field helper](../tests/support/modular_polynomial.rs)
+uses the Euclidean algorithm to verify square-freeness. For each k
+from 1 through 32 the degree of gcd(f, X^(p^k)-X) is the sum of the
+degrees of all irreducible factors whose degrees divide k. Subtract
+the already counted proper divisors and divide by k to obtain the
+number of irreducibles of degree k. This certifies the factor degrees
+without computing the explicit factor coefficients. The calculation
+uses only exact small-integer modular arithmetic; it does not depend
+on a symbolic algebra package.
 
 | Prime | Degrees of distinct irreducible factors |
 |---:|:---|
@@ -108,10 +121,13 @@ terms involving b couple the two blocks again.
 From the repository root, run
 
     cargo test --test sedenion_operator_spectrum_test
-    python3 scripts/check_sedenion_spectrum.py
+    cargo test --test sedenion_operator_spectrum_test exact_galois_certificate -- --nocapture
 
-The second command requires SymPy only for the optional certificate.
-The Rust library and its tests have no new dependencies. The general
+The same Rust test suite verifies the determinant by fraction-free
+integer elimination, the cyclic vector, agreement with the library's
+sedenion product, the embedded octonion block identity and the
+single-multiplier spectrum through exact Gram identities. No new
+dependencies or external scripts are needed. The general
 32×32 numerical SVD is outside the scope of this investigation.
 
 For background on the spectrum of a **single** Cayley-Dickson left
