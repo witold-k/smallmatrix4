@@ -86,3 +86,5 @@ pub mod sedenion_pf_svd22;
 pub mod cayley_dickson;
 pub mod cayley_dickson_phase;
 pub mod cayley_dickson_pf_svd22;
+
+pub mod octonion_operator_svd;
