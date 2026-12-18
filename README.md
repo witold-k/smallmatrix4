@@ -164,3 +164,13 @@ a reproducible Rust-only certificate (`cargo test --test
 sedenion_operator_spectrum_test`) and a reduction for embedded octonion
 entries. No additional dependencies are required.
 The separate phase-factored decompositions remain available.
+
+## Recursive matrix sign (experimental, Rust only)
+
+[German introduction with worked examples and test results](docs/block-sign-de.md).
+Use `block_sign::BlockSign` for analytical signs of nested real
+`Matrix22` blocks with exchange symmetry. For general symmetric inputs
+with known spectral bounds, `block_sign::rational_sign` evaluates a
+fixed rational approximation using real QR and recursive triangular
+solves. Neither routine computes a full SVD. Run `cargo test --doc block_sign`
+and `cargo test --test block_sign_test -- --nocapture`.

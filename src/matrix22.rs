@@ -5,7 +5,7 @@ use crate::float::Float;
 use crate::vector2d::Vector2D;
 use core::ops::{Add, AddAssign, Div, Mul, MulAssign, Neg, Sub, SubAssign};
 
-/// Matrix2D<X>
+/// `Matrix2D<X>`
 #[derive(Clone, Copy, Debug)]
 pub struct Matrix2D<X: Float> {
     pub v11: X,
