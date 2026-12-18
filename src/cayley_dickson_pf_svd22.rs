@@ -156,7 +156,7 @@ impl<const N: usize> CayleyDicksonMatrix22<N> {
 #[derive(Clone, Debug)]
 pub struct CayleyDicksonPfSvd22<const N: usize> {
     pub initial_left: [CayleyDicksonPhases<N>; 2],
-    /// Reduction row rotation [[c,s],[-s,c]].
+    /// Reduction row rotation `[[c,s],[-s,c]]`.
     pub givens: [f64; 2],
     pub right: CayleyDicksonPhases<N>,
     pub final_left: CayleyDicksonPhases<N>,

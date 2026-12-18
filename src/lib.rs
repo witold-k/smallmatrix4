@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 use std::cmp::PartialEq;
 use std::hash::Hash;
 
-/// CosSin<F> stores cosine and sine of an angle.
+/// `CosSin<F>` stores cosine and sine of an angle.
 /// Input angles are always in radians.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 pub struct CosSin<F: Float> {
@@ -88,3 +88,4 @@ pub mod cayley_dickson_phase;
 pub mod cayley_dickson_pf_svd22;
 
 pub mod octonion_operator_svd;
+pub mod block_sign;

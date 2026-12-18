@@ -20,21 +20,21 @@ mod tests {
     #[test]
     fn is_identity() {
         let mat = Matrix22SignedMod8::new(1, 2, -1, 1);
-        assert_eq!(mat.is_identity(), false);
+        assert!(!mat.is_identity());
 
         let mat = Matrix22SignedMod8::new(2, 0, 0, 2);
-        assert_eq!(mat.is_identity(), false);
+        assert!(!mat.is_identity());
 
         let mat = Matrix22SignedMod8::new(1, 0, 0, 1);
-        assert_eq!(mat.is_identity(), true);
+        assert!(mat.is_identity());
     }
 
     #[test]
     fn is_all_equal() {
         let mat = Matrix22SignedMod8::new(1, 2, -1, 1);
-        assert_eq!(mat.is_all_equal(), false);
+        assert!(!mat.is_all_equal());
 
         let mat = Matrix22SignedMod8::new(1, 1, 1, 1);
-        assert_eq!(mat.is_all_equal(), true);
+        assert!(mat.is_all_equal());
     }
 }

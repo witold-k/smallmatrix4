@@ -70,3 +70,21 @@ impl<T: Ring> Mul for Matrix22<T> {
         Self::new(x[0], y[0], x[1], y[1])
     }
 }
+
+impl<T: Ring> core::ops::Neg for Matrix22<T> {
+    type Output = Self;
+
+    fn neg(self) -> Self {
+        Self::new(-self.v11, -self.v12, -self.v21, -self.v22)
+    }
+}
+
+impl<T: Ring> Ring for Matrix22<T> {
+    fn zero() -> Self {
+        Self::zero()
+    }
+
+    fn one() -> Self {
+        Self::identity()
+    }
+}

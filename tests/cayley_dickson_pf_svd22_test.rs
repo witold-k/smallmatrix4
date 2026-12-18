@@ -36,7 +36,7 @@ fn phase_checks<const N: usize>() {
         assert!((left.reduce_left(y).norm() - y.norm()).abs() <= tol);
         assert!((right.reduce_right(y).norm() - y.norm()).abs() <= tol);
         if N >= 16 {
-            assert!(left.step_count() <= N / 2 - 1);
+            assert!(left.step_count() < N / 2);
             assert_eq!(left.scalar_factor_count(), left.step_count() * 48);
         }
     }
